@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Info Card Component</title>
+  <link rel="stylesheet" href="user-card.css">
+</head>
+<body style="padding:40px; background:#f7f8fc; font-family:sans-serif;">
+
+  <h2 style="margin-bottom:24px; color:#1a202c;">User Info Card — Component Demo</h2>
+
+  <!-- ========================================
+       Default Card
+       ======================================== -->
+  <div class="user-card" style="margin-bottom:24px;">
+    <img
+      class="user-card__avatar"
+      src="https://i.pravatar.cc/128?img=12"
+      alt="Avatar of Zhang Wei"
+    >
+    <div class="user-card__info">
+      <p class="user-card__name">Zhang Wei</p>
+      <p class="user-card__title">Senior Frontend Engineer</p>
+      <p class="user-card__meta">zhangwei@example.com</p>
+    </div>
+  </div>
+
+  <!-- ========================================
+       Custom-themed Card (override variables)
+       ======================================== -->
+  <div
+    class="user-card"
+    style="
+      --card-bg: #1e293b;
+      --card-border-color: #334155;
+      --card-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      --color-name: #f1f5f9;
+      --color-title: #94a3b8;
+      --color-meta: #64748b;
+      --avatar-size: 80px;
+      margin-bottom: 24px;
+    "
+  >
+    <img
+      class="user-card__avatar"
+      src="https://i.pravatar.cc/128?img=47"
+      alt="Avatar of Li Na"
+    >
+    <div class="user-card__info">
+      <p class="user-card__name">Li Na</p>
+      <p class="user-card__title">Product Manager</p>
+      <p class="user-card__meta">lina@example.com · Beijing</p>
+    </div>
+  </div>
+
+  <!-- ========================================
+       Minimal Card (name only, no meta)
+       ======================================== -->
+  <div class="user-card">
+    <img
+      class="user-card__avatar"
+      src="https://i.pravatar.cc/128?img=32"
+      alt="Avatar of Wang Fang"
+    >
+    <div class="user-card__info">
+      <p class="user-card__name">Wang Fang</p>
+      <p class="user-card__title">UX Designer</p>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+/* ==========================================================
+   User Info Card Component — user-card.css
+   ----------------------------------------------------------
+   A self-contained card that displays a user's avatar
+   alongside their name, title, and contact info.
+   All visual values are driven by CSS custom properties
+   so consumers can theme the card without touching this file.
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   Design Tokens (CSS Custom Properties)
+   Override any of these on :root, a parent element, or
+   directly on .user-card to customise appearance.
+   ---------------------------------------------------------- */
+:root {
+  /* — Layout / Spacing — */
+  --card-padding      : 20px;          /* inner padding of the card            */
+  --card-gap          : 16px;          /* space between avatar and info block  */
+  --card-radius       : 12px;          /* border-radius of the card            */
+  --card-border-width : 1px;           /* border thickness                     */
+  --info-gap          : 4px;           /* vertical gap between text lines      */
+  --avatar-size       : 64px;          /* width & height of the avatar image   */
+  --avatar-radius     : 50%;           /* border-radius of the avatar (circle) */
+
+  /* — Colors — */
+  --card-bg           : #ffffff;       /* card background                      */
+  --card-border-color : #e2e8f0;       /* card border color                    */
+  --card-shadow       : 0 4px 12px rgba(0, 0, 0, 0.08); /* drop shadow        */
+  --color-name        : #1a202c;       /* user name text color                 */
+  --color-title       : #4a5568;       /* job title text color                 */
+  --color-meta        : #718096;       /* meta / secondary text color          */
+
+  /* — Typography — */
+  --card-font-family  : -apple-system, BlinkMacSystemFont,
+                        "Segoe UI", Roboto, "Helvetica Neue",
+                        Arial, sans-serif;
+  --name-font-size    : 16px;
+  --name-font-weight  : 600;
+  --title-font-size   : 14px;
+  --meta-font-size    : 13px;
+}
+
+/* ----------------------------------------------------------
+   Card Container — .user-card
+   Flexbox row layout: avatar on the left, info on the right.
+   ---------------------------------------------------------- */
+.user-card {
+  display       : flex;
+  flex-direction: row;          /* horizontal layout                  */
+  align-items   : center;       /* vertically center avatar + info    */
+  gap           : var(--card-gap);
+  padding       : var(--card-padding);
+  background    : var(--card-bg);
+  border        : var(--card-border-width) solid var(--card-border-color);
+  border-radius : var(--card-radius);
+  box-shadow    : var(--card-shadow);
+  font-family   : var(--card-font-family);
+  max-width     : 420px;        /* prevent the card from stretching   */
+  width         : 100%;
+  box-sizing    : border-box;
+}
+
+/* ----------------------------------------------------------
+   Avatar — .user-card__avatar
+   Fixed-size circular image that does not shrink.
+   ---------------------------------------------------------- */
+.user-card__avatar {
+  width        : var(--avatar-size);
+  height       : var(--avatar-size);
+  border-radius: var(--avatar-radius);
+  object-fit   : cover;          /* crop non-square images nicely      */
+  flex-shrink  : 0;              /* never compress the avatar          */
+  display      : block;
+}
+
+/* ----------------------------------------------------------
+   Info Block — .user-card__info
+   Vertical stack that holds all text content.
+   ---------------------------------------------------------- */
+.user-card__info {
+  display       : flex;
+  flex-direction: column;
+  gap           : var(--info-gap);
+  min-width     : 0;              /* allow text to truncate            */
+}
+
+/* ----------------------------------------------------------
+   Name — .user-card__name
+   ---------------------------------------------------------- */
+.user-card__name {
+  margin     : 0;
+  font-size  : var(--name-font-size);
+  font-weight: var(--name-font-weight);
+  color      : var(--color-name);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow   : hidden;
+  text-overflow: ellipsis;
+}
+
+/* ----------------------------------------------------------
+   Title / Role — .user-card__title
+   ---------------------------------------------------------- */
+.user-card__title {
+  margin     : 0;
+  font-size  : var(--title-font-size);
+  font-weight: 400;
+  color      : var(--color-title);
+  line-height: 1.4;
+}
+
+/* ----------------------------------------------------------
+   Meta / Contact — .user-card__meta
+   ---------------------------------------------------------- */
+.user-card__meta {
+  margin     : 0;
+  font-size  : var(--meta-font-size);
+  color      : var(--color-meta);
+  line-height: 1.4;
+}

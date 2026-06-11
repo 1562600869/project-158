@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Info Card — Usage Documentation</title>
+  <link rel="stylesheet" href="user-card.css">
+  <style>
+    /* ---------- Page-level styles (documentation only) ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 24px 80px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "Helvetica Neue", Arial, sans-serif;
+      color: #1a202c;
+      background: #f7f8fc;
+      line-height: 1.7;
+    }
+    .doc-wrapper { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    h2 { font-size: 22px; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }
+    h3 { font-size: 17px; margin: 28px 0 10px; }
+    p  { margin: 0 0 14px; }
+    code {
+      background: #edf2f7; padding: 2px 6px; border-radius: 4px;
+      font-size: 14px; color: #c53030;
+    }
+    pre {
+      background: #1e293b; color: #e2e8f0;
+      padding: 20px; border-radius: 10px;
+      overflow-x: auto; font-size: 14px; line-height: 1.6;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 24px; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 14px; border: 1px solid #e2e8f0; }
+    th { background: #edf2f7; font-weight: 600; }
+    td code { font-size: 13px; }
+    .demo-area { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; margin: 16px 0 32px; }
+    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 6px; background: #ebf4ff; color: #2b6cb0; margin-left: 8px; vertical-align: middle; }
+    .flex-diagram {
+      display: flex; align-items: center; gap: 12px;
+      background: #fff; border: 2px dashed #cbd5e0; border-radius: 12px;
+      padding: 20px; margin: 16px 0 24px; font-size: 14px;
+    }
+    .flex-diagram .box {
+      padding: 10px 16px; border-radius: 8px; font-weight: 600; text-align: center;
+    }
+    .flex-diagram .box--avatar { background: #bee3f8; color: #2a4365; }
+    .flex-diagram .box--info   { background: #c6f6d5; color: #22543d; flex: 1; }
+    .flex-diagram .arrow { color: #a0aec0; font-size: 20px; }
+  </style>
+</head>
+<body>
+<div class="doc-wrapper">
+
+  <!-- ===================== TITLE ===================== -->
+  <h1>User Info Card</h1>
+  <p>
+    A lightweight HTML / CSS component that renders a user's avatar beside their
+    name, job title, and optional contact info. Fully themed via CSS custom
+    properties (variables). No JavaScript required.
+  </p>
+
+  <!-- ===================== QUICK START ===================== -->
+  <h2>1 &nbsp;Quick Start</h2>
+  <p>
+    Include <code>user-card.css</code> in your page, then use the following
+    HTML structure:
+  </p>
+<pre><code>&lt;link rel="stylesheet" href="user-card.css"&gt;
+
+&lt;div class="user-card"&gt;
+  &lt;img class="user-card__avatar"
+       src="avatar.jpg"
+       alt="User name"&gt;
+  &lt;div class="user-card__info"&gt;
+    &lt;p class="user-card__name"&gt;Zhang Wei&lt;/p&gt;
+    &lt;p class="user-card__title"&gt;Senior Frontend Engineer&lt;/p&gt;
+    &lt;p class="user-card__meta"&gt;zhangwei@example.com&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <div class="demo-area">
+    <div class="user-card">
+      <img class="user-card__avatar"
+           src="https://i.pravatar.cc/128?img=12"
+           alt="Avatar">
+      <div class="user-card__info">
+        <p class="user-card__name">Zhang Wei</p>
+        <p class="user-card__title">Senior Frontend Engineer</p>
+        <p class="user-card__meta">zhangwei@example.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CLASS STRUCTURE ===================== -->
+  <h2>2 &nbsp;Class Structure</h2>
+  <p>
+    The component follows a flat BEM-like naming convention.
+    There is <strong>one root class</strong> and <strong>four element classes</strong>:
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>Class</th><th>Element</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>.user-card</code></td>
+        <td>Root container</td>
+        <td>
+          Flexbox <strong>row</strong> container. Controls padding, background,
+          border, shadow, and the gap between avatar and info.
+        </td>
+      </tr>
+      <tr>
+        <td><code>.user-card__avatar</code></td>
+        <td><code>&lt;img&gt;</code></td>
+        <td>
+          Circular avatar image. Fixed size via <code>--avatar-size</code>.
+          Uses <code>object-fit: cover</code> and <code>flex-shrink: 0</code>
+          to stay perfectly round.
+        </td>
+      </tr>
+      <tr>
+        <td><code>.user-card__info</code></td>
+        <td><code>&lt;div&gt;</code></td>
+        <td>
+          Vertical flex column that wraps all text elements.
+          Uses <code>min-width: 0</code> so long text can truncate with ellipsis.
+        </td>
+      </tr>
+      <tr>
+        <td><code>.user-card__name</code></td>
+        <td><code>&lt;p&gt;</code></td>
+        <td>
+          Primary text — the user's display name. Bold, single-line with
+          <code>text-overflow: ellipsis</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><code>.user-card__title</code></td>
+        <td><code>&lt;p&gt;</code></td>
+        <td>Secondary text — typically the user's job title or role.</td>
+      </tr>
+      <tr>
+        <td><code>.user-card__meta</code></td>
+        <td><code>&lt;p&gt;</code></td>
+        <td>
+          Optional tertiary text — email, location, phone, etc.
+          Omit this element if not needed.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>DOM Hierarchy</h3>
+<pre><code>.user-card                          ← flex row
+├── .user-card__avatar              ← &lt;img&gt;
+└── .user-card__info                ← flex column
+    ├── .user-card__name            ← &lt;p&gt;
+    ├── .user-card__title           ← &lt;p&gt;
+    └── .user-card__meta            ← &lt;p&gt;  (optional)</code></pre>
+
+  <!-- ===================== VARIABLES ===================== -->
+  <h2>3 &nbsp;CSS Custom Properties (Variables)</h2>
+  <p>
+    Every visual value is a CSS variable declared on <code>:root</code>.
+    Override them on any ancestor element or directly on
+    <code>.user-card</code> via inline <code>style</code> or a custom class.
+  </p>
+
+  <h3>3.1 &nbsp;Spacing &amp; Layout</h3>
+  <table>
+    <thead>
+      <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>--card-padding</code></td>
+        <td><code>20px</code></td>
+        <td>Inner padding of the entire card</td>
+      </tr>
+      <tr>
+        <td><code>--card-gap</code></td>
+        <td><code>16px</code></td>
+        <td>Horizontal gap between avatar and info block</td>
+      </tr>
+      <tr>
+        <td><code>--card-radius</code></td>
+        <td><code>12px</code></td>
+        <td>Outer border-radius of the card</td>
+      </tr>
+      <tr>
+        <td><code>--card-border-width</code></td>
+        <td><code>1px</code></td>
+        <td>Border thickness</td>
+      </tr>
+      <tr>
+        <td><code>--info-gap</code></td>
+        <td><code>4px</code></td>
+        <td>Vertical gap between name / title / meta lines</td>
+      </tr>
+      <tr>
+        <td><code>--avatar-size</code></td>
+        <td><code>64px</code></td>
+        <td>Width &amp; height of the avatar image</td>
+      </tr>
+      <tr>
+        <td><code>--avatar-radius</code></td>
+        <td><code>50%</code></td>
+        <td>Avatar border-radius. <code>50%</code> = circle; use <code>8px</code> for rounded square</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 &nbsp;Colors</h3>
+  <table>
+    <thead>
+      <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>--card-bg</code></td>
+        <td><code>#ffffff</code></td>
+        <td>Card background color</td>
+      </tr>
+      <tr>
+        <td><code>--card-border-color</code></td>
+        <td><code>#e2e8f0</code></td>
+        <td>Card border color</td>
+      </tr>
+      <tr>
+        <td><code>--card-shadow</code></td>
+        <td><code>0 4px 12px rgba(0,0,0,0.08)</code></td>
+        <td>Drop shadow (set to <code>none</code> to remove)</td>
+      </tr>
+      <tr>
+        <td><code>--color-name</code></td>
+        <td><code>#1a202c</code></td>
+        <td>Name text color</td>
+      </tr>
+      <tr>
+        <td><code>--color-title</code></td>
+        <td><code>#4a5568</code></td>
+        <td>Title / role text color</td>
+      </tr>
+      <tr>
+        <td><code>--color-meta</code></td>
+        <td><code>#718096</code></td>
+        <td>Meta / secondary text color</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 &nbsp;Typography</h3>
+  <table>
+    <thead>
+      <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>--card-font-family</code></td>
+        <td>system-ui stack</td>
+        <td>Font family for the entire card</td>
+      </tr>
+      <tr>
+        <td><code>--name-font-size</code></td>
+        <td><code>16px</code></td>
+        <td>Name font size</td>
+      </tr>
+      <tr>
+        <td><code>--name-font-weight</code></td>
+        <td><code>600</code></td>
+        <td>Name font weight (semi-bold)</td>
+      </tr>
+      <tr>
+        <td><code>--title-font-size</code></td>
+        <td><code>14px</code></td>
+        <td>Title font size</td>
+      </tr>
+      <tr>
+        <td><code>--meta-font-size</code></td>
+        <td><code>13px</code></td>
+        <td>Meta font size</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ===================== ALIGNMENT ===================== -->
+  <h2>4 &nbsp;Avatar &amp; Text Alignment</h2>
+  <p>
+    The alignment between the avatar and the text block is the most
+    important layout detail. Here is exactly how it works:
+  </p>
+
+  <div class="flex-diagram">
+    <div class="box box--avatar">
+      .user-card__avatar<br>
+      <small>64 × 64 px</small>
+    </div>
+    <span class="arrow">← <code>gap: 16px</code> →</span>
+    <div class="box box--info">
+      .user-card__info<br>
+      <small>flex-direction: column</small>
+    </div>
+  </div>
+
+  <h3>Horizontal Layout</h3>
+  <p>
+    The root <code>.user-card</code> uses:
+  </p>
+<pre><code>display: flex;
+flex-direction: row;
+align-items: center;</code></pre>
+  <ul>
+    <li><code>flex-direction: row</code> — places avatar and info side by side.</li>
+    <li><code>align-items: center</code> — <strong>vertically centers</strong> the avatar
+        relative to the entire text block (not just the first line).</li>
+    <li><code>gap</code> — controlled by <code>--card-gap</code> (default <code>16px</code>),
+        no margins needed.</li>
+  </ul>
+
+  <h3>Avatar Behavior</h3>
+  <ul>
+    <li><code>flex-shrink: 0</code> — the avatar <strong>never compresses</strong>,
+        even when the card is placed in a narrow container.</li>
+    <li><code>object-fit: cover</code> — non-square source images are cropped to
+        fill the circle without distortion.</li>
+    <li>Size is governed by <code>--avatar-size</code> (default <code>64px</code>).</li>
+  </ul>
+
+  <h3>Text Block Behavior</h3>
+  <ul>
+    <li><code>.user-card__info</code> is a <strong>flex column</strong> with a
+        <code>gap</code> set by <code>--info-gap</code> (default <code>4px</code>).</li>
+    <li><code>min-width: 0</code> allows child text to truncate with
+        <code>text-overflow: ellipsis</code> instead of overflowing.</li>
+    <li>The name uses <code>white-space: nowrap</code> so it always stays on a
+        single line.</li>
+  </ul>
+
+  <h3>Alignment Summary Table</h3>
+  <table>
+    <thead>
+      <tr><th>Aspect</th><th>Mechanism</th><th>Value</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Avatar ↔ Info vertical centering</td>
+        <td><code>align-items</code> on <code>.user-card</code></td>
+        <td><code>center</code></td>
+      </tr>
+      <tr>
+        <td>Avatar ↔ Info horizontal spacing</td>
+        <td><code>gap</code> on <code>.user-card</code></td>
+        <td><code>var(--card-gap)</code></td>
+      </tr>
+      <tr>
+        <td>Name ↔ Title ↔ Meta vertical spacing</td>
+        <td><code>gap</code> on <code>.user-card__info</code></td>
+        <td><code>var(--info-gap)</code></td>
+      </tr>
+      <tr>
+        <td>Avatar shape</td>
+        <td><code>border-radius</code> on <code>.user-card__avatar</code></td>
+        <td><code>var(--avatar-radius)</code> (default <code>50%</code>)</td>
+      </tr>
+      <tr>
+        <td>Avatar size stability</td>
+        <td><code>flex-shrink</code> on <code>.user-card__avatar</code></td>
+        <td><code>0</code> (never shrinks)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ===================== THEMING ===================== -->
+  <h2>5 &nbsp;Theming Examples</h2>
+
+  <h3>5.1 &nbsp;Dark Theme</h3>
+  <p>Override variables on the card element or any ancestor:</p>
+<pre><code>&lt;div class="user-card" style="
+  --card-bg: #1e293b;
+  --card-border-color: #334155;
+  --card-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  --color-name: #f1f5f9;
+  --color-title: #94a3b8;
+  --color-meta: #64748b;
+"&gt;</code></pre>
+
+  <div class="demo-area" style="background:#0f172a;">
+    <div class="user-card" style="
+      --card-bg: #1e293b;
+      --card-border-color: #334155;
+      --card-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      --color-name: #f1f5f9;
+      --color-title: #94a3b8;
+      --color-meta: #64748b;
+    ">
+      <img class="user-card__avatar"
+           src="https://i.pravatar.cc/128?img=47"
+           alt="Avatar">
+      <div class="user-card__info">
+        <p class="user-card__name">Li Na</p>
+        <p class="user-card__title">Product Manager</p>
+        <p class="user-card__meta">lina@example.com · Beijing</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>5.2 &nbsp;Larger Avatar + Wider Gap</h3>
+<pre><code>&lt;div class="user-card" style="
+  --avatar-size: 96px;
+  --card-gap: 24px;
+  --avatar-radius: 12px;
+"&gt;</code></pre>
+
+  <div class="demo-area">
+    <div class="user-card" style="
+      --avatar-size: 96px;
+      --card-gap: 24px;
+      --avatar-radius: 12px;
+    ">
+      <img class="user-card__avatar"
+           src="https://i.pravatar.cc/128?img=5"
+           alt="Avatar">
+      <div class="user-card__info">
+        <p class="user-card__name">Chen Ming</p>
+        <p class="user-card__title">Chief Technology Officer</p>
+        <p class="user-card__meta">chenming@example.com</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>5.3 &nbsp;Compact / Minimal Card</h3>
+<pre><code>&lt;div class="user-card" style="
+  --card-padding: 12px;
+  --card-gap: 10px;
+  --avatar-size: 40px;
+  --card-shadow: none;
+  --name-font-size: 14px;
+  --title-font-size: 12px;
+"&gt;</code></pre>
+
+  <div class="demo-area">
+    <div class="user-card" style="
+      --card-padding: 12px;
+      --card-gap: 10px;
+      --avatar-size: 40px;
+      --card-shadow: none;
+      --name-font-size: 14px;
+      --title-font-size: 12px;
+    ">
+      <img class="user-card__avatar"
+           src="https://i.pravatar.cc/128?img=32"
+           alt="Avatar">
+      <div class="user-card__info">
+        <p class="user-card__name">Wang Fang</p>
+        <p class="user-card__title">UX Designer</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== NOTES ===================== -->
+  <h2>6 &nbsp;Usage Notes</h2>
+  <ul>
+    <li>The component has <strong>no JavaScript dependency</strong>.</li>
+    <li>The <code>.user-card__meta</code> element is <strong>optional</strong>;
+        simply omit it if no contact info is needed.</li>
+    <li>The card has a default <code>max-width: 420px</code>. Override it with
+        <code>max-width: none</code> or a custom value if needed.</li>
+    <li>For responsive layouts, the avatar will never shrink below
+        <code>--avatar-size</code>. If the container is very narrow,
+        the text will truncate gracefully with an ellipsis.</li>
+    <li>All <code>&lt;p&gt;</code> elements have <code>margin: 0</code> so spacing
+        is controlled exclusively by <code>gap</code>.</li>
+  </ul>
+
+  <!-- ===================== FILES ===================== -->
+  <h2>7 &nbsp;Files</h2>
+  <table>
+    <thead>
+      <tr><th>File</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>user-card.css</code></td><td>Component styles (design tokens + layout)</td></tr>
+      <tr><td><code>user-card.html</code></td><td>Runnable demo page with three card variants</td></tr>
+      <tr><td><code>docs.html</code></td><td>This documentation page</td></tr>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>
