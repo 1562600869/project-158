@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户信息卡片组件 — 使用文档</title>
+  <link rel="stylesheet" href="user-card.css">
+  <style>
+    /* ---- 文档页面自身样式 ---- */
+    :root {
+      --doc-max-width: 820px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1f2937;
+      background: #f9fafb;
+      line-height: 1.7;
+      padding: 40px 20px 80px;
+    }
+    .doc { max-width: var(--doc-max-width); margin: 0 auto; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    .subtitle { color: #6b7280; font-size: 15px; margin-bottom: 40px; }
+    h2 {
+      font-size: 20px; margin: 48px 0 16px;
+      padding-bottom: 8px; border-bottom: 2px solid #e5e7eb;
+    }
+    h3 { font-size: 16px; margin: 24px 0 8px; }
+    p, li { font-size: 15px; }
+    p { margin-bottom: 12px; }
+    ul, ol { padding-left: 24px; margin-bottom: 16px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 13px;
+    }
+    pre {
+      background: #1f2937; color: #e5e7eb; padding: 20px;
+      border-radius: 8px; overflow-x: auto; margin: 12px 0 20px;
+      font-size: 13px; line-height: 1.6;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    .demo-box {
+      background: #ffffff; border: 1px solid #e5e7eb;
+      border-radius: 8px; padding: 24px; margin: 12px 0 20px;
+    }
+    table {
+      width: 100%; border-collapse: collapse; margin: 12px 0 20px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left; padding: 10px 12px;
+      border: 1px solid #e5e7eb;
+    }
+    th { background: #f3f4f6; font-weight: 600; }
+    .note {
+      background: #eff6ff; border-left: 4px solid #3b82f6;
+      padding: 12px 16px; border-radius: 0 6px 6px 0;
+      margin: 16px 0; font-size: 14px; color: #1e40af;
+    }
+    .tag {
+      display: inline-block; background: #e0e7ff; color: #3730a3;
+      padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============================== -->
+  <!-- 标题 -->
+  <!-- ============================== -->
+  <h1>用户信息卡片组件</h1>
+  <p class="subtitle">User Card Component &mdash; 使用文档 v1.0</p>
+
+  <!-- ============================== -->
+  <!-- 1. 快速开始 -->
+  <!-- ============================== -->
+  <h2>1. 快速开始</h2>
+  <p>引入 <code>user-card.css</code> 样式文件，然后按照以下 HTML 结构编写即可：</p>
+  <pre><code>&lt;link rel="stylesheet" href="user-card.css"&gt;
+
+&lt;div class="user-card"&gt;
+  &lt;div class="user-card__avatar"&gt;
+    &lt;img src="avatar.jpg" alt="用户头像"&gt;
+  &lt;/div&gt;
+  &lt;div class="user-card__info"&gt;
+    &lt;h3 class="user-card__name"&gt;张三&lt;/h3&gt;
+    &lt;p class="user-card__title"&gt;前端工程师&lt;/p&gt;
+    &lt;p class="user-card__bio"&gt;热爱编程与开源。&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <p><strong>效果预览：</strong></p>
+  <div class="demo-box">
+    <div class="user-card">
+      <div class="user-card__avatar">
+        <img src="https://i.pravatar.cc/128?img=3" alt="张三的头像">
+      </div>
+      <div class="user-card__info">
+        <h3 class="user-card__name">张三</h3>
+        <p class="user-card__title">前端工程师</p>
+        <p class="user-card__bio">热爱编程与开源。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== -->
+  <!-- 2. Class 结构 -->
+  <!-- ============================== -->
+  <h2>2. Class 结构</h2>
+  <p>组件采用 <strong>BEM</strong>（Block-Element-Modifier）命名规范。块名为 <code>user-card</code>。</p>
+
+  <h3>2.1 元素（Elements）</h3>
+  <table>
+    <thead>
+      <tr><th>Class 名</th><th>HTML 标签</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>.user-card</code></td>
+        <td><code>&lt;div&gt;</code></td>
+        <td>卡片根容器，使用 Flexbox 横向布局</td>
+      </tr>
+      <tr>
+        <td><code>.user-card__avatar</code></td>
+        <td><code>&lt;div&gt;</code></td>
+        <td>头像包裹层，控制头像尺寸（宽高由 <code>--avatar-size</code> 决定）</td>
+      </tr>
+      <tr>
+        <td><code>.user-card__avatar img</code></td>
+        <td><code>&lt;img&gt;</code></td>
+        <td>头像图片，自动裁切为圆形（<code>border-radius: 50%</code>）</td>
+      </tr>
+      <tr>
+        <td><code>.user-card__info</code></td>
+        <td><code>&lt;div&gt;</code></td>
+        <td>文字信息容器，纵向排列子元素</td>
+      </tr>
+      <tr>
+        <td><code>.user-card__name</code></td>
+        <td><code>&lt;h3&gt;</code></td>
+        <td>用户姓名，加粗显示</td>
+      </tr>
+      <tr>
+        <td><code>.user-card__title</code></td>
+        <td><code>&lt;p&gt;</code></td>
+        <td>职位 / 头衔，灰色辅助文字</td>
+      </tr>
+      <tr>
+        <td><code>.user-card__bio</code></td>
+        <td><code>&lt;p&gt;</code></td>
+        <td>个人简介（可选）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>2.2 修饰符（Modifiers）</h3>
+  <table>
+    <thead>
+      <tr><th>Class 名</th><th>作用</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>.user-card--align-top</code></td>
+        <td>头像与文字<strong>顶部对齐</strong>（<code>align-items: flex-start</code>）</td>
+      </tr>
+      <tr>
+        <td><code>.user-card--align-bottom</code></td>
+        <td>头像与文字<strong>底部对齐</strong>（<code>align-items: flex-end</code>）</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>默认情况下（不添加修饰符），头像与文字<strong>垂直居中对齐</strong>（<code>align-items: center</code>）。</p>
+
+  <!-- ============================== -->
+  <!-- 3. CSS 变量（间距 & 颜色） -->
+  <!-- ============================== -->
+  <h2>3. CSS 变量（间距 &amp; 颜色）</h2>
+  <p>所有视觉属性均通过 CSS 自定义属性（Custom Properties）暴露，方便主题覆盖。</p>
+
+  <h3>3.1 间距变量</h3>
+  <table>
+    <thead>
+      <tr><th>变量名</th><th>默认值</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>--card-padding</code></td><td><code>20px</code></td><td>卡片内边距</td></tr>
+      <tr><td><code>--card-gap</code></td><td><code>16px</code></td><td>头像与文字区域的水平间距</td></tr>
+      <tr><td><code>--card-border-radius</code></td><td><code>12px</code></td><td>卡片圆角半径</td></tr>
+      <tr><td><code>--card-info-gap</code></td><td><code>4px</code></td><td>文字区域内各行之间的垂直间距</td></tr>
+      <tr><td><code>--avatar-size</code></td><td><code>64px</code></td><td>头像宽高（正方形）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 颜色变量</h3>
+  <table>
+    <thead>
+      <tr><th>变量名</th><th>默认值</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>--card-bg</code></td><td><code>#ffffff</code></td><td>卡片背景色</td></tr>
+      <tr><td><code>--card-border-color</code></td><td><code>#e5e7eb</code></td><td>卡片边框颜色</td></tr>
+      <tr><td><code>--card-shadow</code></td><td><code>0 2px 8px rgba(0,0,0,0.08)</code></td><td>卡片阴影</td></tr>
+      <tr><td><code>--name-color</code></td><td><code>#111827</code></td><td>姓名文字颜色</td></tr>
+      <tr><td><code>--title-color</code></td><td><code>#6b7280</code></td><td>职位文字颜色</td></tr>
+      <tr><td><code>--bio-color</code></td><td><code>#374151</code></td><td>简介文字颜色</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 字号变量</h3>
+  <table>
+    <thead>
+      <tr><th>变量名</th><th>默认值</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>--name-font-size</code></td><td><code>18px</code></td><td>姓名字号</td></tr>
+      <tr><td><code>--title-font-size</code></td><td><code>14px</code></td><td>职位字号</td></tr>
+      <tr><td><code>--bio-font-size</code></td><td><code>14px</code></td><td>简介字号</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============================== -->
+  <!-- 4. 头像与文字的对齐方式 -->
+  <!-- ============================== -->
+  <h2>4. 头像与文字的对齐方式</h2>
+  <p>
+    卡片容器 <code>.user-card</code> 使用 <code>display: flex</code> 进行横向布局。
+    头像与文字信息区域作为两个 flex 子元素，它们的垂直对齐由 <code>align-items</code> 属性控制。
+  </p>
+
+  <h3>4.1 垂直居中对齐 <span class="tag">默认</span></h3>
+  <pre><code>&lt;div class="user-card"&gt;...&lt;/div&gt;</code></pre>
+  <p>不添加任何修饰符 class。容器设置 <code>align-items: center</code>，头像的垂直中心与文字区域的垂直中心对齐。</p>
+  <div class="demo-box">
+    <div class="user-card">
+      <div class="user-card__avatar">
+        <img src="https://i.pravatar.cc/128?img=5" alt="头像">
+      </div>
+      <div class="user-card__info">
+        <h3 class="user-card__name">居中对齐示例</h3>
+        <p class="user-card__title">默认行为</p>
+        <p class="user-card__bio">头像中心与文字区域中心处于同一水平线上。</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>4.2 顶部对齐</h3>
+  <pre><code>&lt;div class="user-card user-card--align-top"&gt;...&lt;/div&gt;</code></pre>
+  <p>添加 <code>.user-card--align-top</code>。容器设置 <code>align-items: flex-start</code>，头像顶边与文字第一行顶边对齐。适合简介内容较长的场景。</p>
+  <div class="demo-box">
+    <div class="user-card user-card--align-top">
+      <div class="user-card__avatar">
+        <img src="https://i.pravatar.cc/128?img=8" alt="头像">
+      </div>
+      <div class="user-card__info">
+        <h3 class="user-card__name">顶部对齐示例</h3>
+        <p class="user-card__title">适合长文本</p>
+        <p class="user-card__bio">当简介文字较多时，使用顶部对齐可以让头像保持在卡片上方，使视觉层次更清晰，阅读体验更自然。</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>4.3 底部对齐</h3>
+  <pre><code>&lt;div class="user-card user-card--align-bottom"&gt;...&lt;/div&gt;</code></pre>
+  <p>添加 <code>.user-card--align-bottom</code>。容器设置 <code>align-items: flex-end</code>，头像底边与文字最后一行底边对齐。</p>
+  <div class="demo-box">
+    <div class="user-card user-card--align-bottom">
+      <div class="user-card__avatar">
+        <img src="https://i.pravatar.cc/128?img=12" alt="头像">
+      </div>
+      <div class="user-card__info">
+        <h3 class="user-card__name">底部对齐示例</h3>
+        <p class="user-card__title">特殊场景</p>
+        <p class="user-card__bio">头像底部与文字区域底部对齐，可用于需要底部锚定的布局场景。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>原理说明：</strong>三种对齐方式的本质是改变 Flexbox 容器的 <code>align-items</code> 属性值。
+    头像通过 <code>flex-shrink: 0</code> 保证尺寸不被压缩，文字区域通过 <code>min-width: 0</code> 允许内容在必要时截断。
+  </div>
+
+  <!-- ============================== -->
+  <!-- 5. 主题定制 -->
+  <!-- ============================== -->
+  <h2>5. 主题定制</h2>
+  <p>通过覆盖 CSS 变量即可实现主题切换，无需修改 HTML 结构或组件源码。</p>
+
+  <h3>5.1 在全局 <code>:root</code> 中覆盖</h3>
+  <pre><code>/* 深色主题示例 */
+:root {
+  --card-bg: #1f2937;
+  --card-border-color: #374151;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --name-color: #f9fafb;
+  --title-color: #9ca3af;
+  --bio-color: #d1d5db;
+}</code></pre>
+
+  <h3>5.2 在单个卡片上通过内联样式覆盖</h3>
+  <pre><code>&lt;div class="user-card" style="
+  --card-bg: #f0fdf4;
+  --card-border-color: #86efac;
+  --name-color: #166534;
+  --avatar-size: 80px;
+"&gt;
+  ...
+&lt;/div&gt;</code></pre>
+
+  <p><strong>效果预览：</strong></p>
+  <div class="demo-box">
+    <div class="user-card" style="
+      --card-bg: #f0fdf4;
+      --card-border-color: #86efac;
+      --name-color: #166534;
+      --title-color: #15803d;
+      --avatar-size: 80px;
+    ">
+      <div class="user-card__avatar">
+        <img src="https://i.pravatar.cc/128?img=15" alt="头像">
+      </div>
+      <div class="user-card__info">
+        <h3 class="user-card__name">自定义主题</h3>
+        <p class="user-card__title">绿色风格</p>
+        <p class="user-card__bio">通过内联 style 覆盖 CSS 变量，无需额外 class。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== -->
+  <!-- 6. 文件结构 -->
+  <!-- ============================== -->
+  <h2>6. 文件结构</h2>
+  <pre><code>src/
+  user-card.css        # 组件核心样式（引入此文件即可使用）
+  user-card-demo.html  # 可运行的演示页面
+  user-card-docs.html  # 本文档（当前页面）</code></pre>
+
+</div>
+</body>
+</html>

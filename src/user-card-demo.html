@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Card Demo</title>
+  <link rel="stylesheet" href="user-card.css">
+  <style>
+    body {
+      background-color: #f3f4f6;
+      padding: 40px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    h2 { color: #111827; margin: 32px 0 16px; }
+    .demo-section { margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+
+  <h2>默认对齐（垂直居中）</h2>
+  <div class="demo-section">
+    <div class="user-card">
+      <div class="user-card__avatar">
+        <img src="https://i.pravatar.cc/128?img=3" alt="张三的头像">
+      </div>
+      <div class="user-card__info">
+        <h3 class="user-card__name">张三</h3>
+        <p class="user-card__title">高级前端工程师</p>
+        <p class="user-card__bio">专注于组件化开发与设计系统建设，拥有 5 年前端开发经验。</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>顶部对齐</h2>
+  <div class="demo-section">
+    <div class="user-card user-card--align-top">
+      <div class="user-card__avatar">
+        <img src="https://i.pravatar.cc/128?img=5" alt="李四的头像">
+      </div>
+      <div class="user-card__info">
+        <h3 class="user-card__name">李四</h3>
+        <p class="user-card__title">产品经理</p>
+        <p class="user-card__bio">负责用户增长方向的产品规划与需求设计，擅长数据驱动的产品迭代。</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>底部对齐</h2>
+  <div class="demo-section">
+    <div class="user-card user-card--align-bottom">
+      <div class="user-card__avatar">
+        <img src="https://i.pravatar.cc/128?img=8" alt="王五的头像">
+      </div>
+      <div class="user-card__info">
+        <h3 class="user-card__name">王五</h3>
+        <p class="user-card__title">UI 设计师</p>
+        <p class="user-card__bio">热爱极简设计，专注于移动端交互体验优化。</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>自定义变量覆盖</h2>
+  <div class="demo-section">
+    <div class="user-card" style="
+      --card-padding: 24px;
+      --card-gap: 20px;
+      --avatar-size: 80px;
+      --card-bg: #f0fdf4;
+      --card-border-color: #86efac;
+      --name-color: #166534;
+      --title-color: #15803d;
+    ">
+      <div class="user-card__avatar">
+        <img src="https://i.pravatar.cc/128?img=12" alt="赵六的头像">
+      </div>
+      <div class="user-card__info">
+        <h3 class="user-card__name">赵六</h3>
+        <p class="user-card__title">后端架构师</p>
+        <p class="user-card__bio">通过内联 style 覆盖 CSS 变量，实现个性化主题。</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
